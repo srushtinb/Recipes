@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Recipes Collection</h1>
+
+      <div class="filters">
+        <input
+          type="text"
+          class="filter-input"
+          data-field="title"
+          placeholder="Title contains..."
+        />
+        <input
+          type="text"
+          class="filter-input"
+          data-field="cuisine"
+          placeholder="Cuisine"
+        />
+        <input
+          type="text"
+          class="filter-input"
+          data-field="calories"
+          placeholder="Calories (<=400, >=300, =500)"
+        />
+        <input
+          type="text"
+          class="filter-input"
+          data-field="total_time"
+          placeholder="Total time (<=60)"
+        />
+        <input
+          type="text"
+          class="filter-input"
+          data-field="rating"
+          placeholder="Rating (>=4.5)"
+        />
+        <select id="limit-select">
+          <option value="10">10 per page</option>
+          <option value="25">25 per page</option>
+          <option value="50">50 per page</option>
+        </select>
+      </div>
+
+      <div id="table-container">
+        <table id="recipes-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Cuisine</th>
+              <th>Rating</th>
+              <th>Total Time</th>
+              <th>Serves</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="pagination"></div>
+    </div>
+
+    <div id="drawer" class="drawer">
+      <div class="drawer-header">
+        <h2 id="drawer-title"></h2>
+        <button onclick="closeDrawer()" class="close-btn">×</button>
+      </div>
+      <div class="drawer-body">
+        <p><strong>Description:</strong> <span id="drawer-desc"></span></p>
+        <p id="drawer-time">
+          <strong>Total Time:</strong> <span></span>
+          <span class="expand"> (expand)</span>
+        </p>
+        <div
+          id="expanded-time"
+          style="display: none; margin: 10px 0; padding-left: 20px"
+        >
+          Prep: <span id="prep"></span> min | Cook: <span id="cook"></span> min
+        </div>
+        <h3>Nutrition Facts</h3>
+        <table id="nutrition-table" class="nutrition-table"></table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

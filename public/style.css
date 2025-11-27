@@ -1,0 +1,210 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: white;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.filter-input,
+#limit-select {
+  padding: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  flex: 1;
+  min-width: 180px;
+  transition: all 0.3s;
+}
+
+.filter-input:focus,
+#limit-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+table {
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+th {
+  background: #667eea;
+  color: white;
+  padding: 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+tr:hover {
+  background: #f8f9ff;
+  cursor: pointer;
+  transform: scale(1.01);
+}
+
+tr:hover td {
+  color: #667eea;
+}
+
+#pagination {
+  text-align: center;
+  margin: 40px 0;
+}
+
+#pagination button {
+  padding: 12px 18px;
+  margin: 0 6px;
+  border: none;
+  background: white;
+  color: #667eea;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+  transition: all 0.3s;
+}
+
+#pagination button:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-3px);
+}
+
+#pagination button.active {
+  background: #667eea;
+  color: white;
+}
+
+#pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#pagination span {
+  padding: 12px 10px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Drawer */
+.drawer {
+  position: fixed;
+  right: -500px;
+  top: 0;
+  width: 480px;
+  height: 100vh;
+  background: white;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h2 {
+  font-size: 1.8rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+.drawer-body {
+  padding: 30px;
+  line-height: 1.8;
+}
+
+.drawer-body p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.expand {
+  color: #667eea;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.nutrition-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.nutrition-table td {
+  padding: 12px;
+  border-bottom: 1px dashed #eee;
+}
+
+.nutrition-table td:first-child {
+  font-weight: bold;
+  color: #667eea;
+}
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  color: #999;
+  font-size: 1.5rem;
+}
